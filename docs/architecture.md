@@ -24,4 +24,7 @@ nonnegative number; booleans are rejected. Percentiles use nearest rank, without
 interpolation. Invalid records are reported by line number and skipped; invalid
 durations do not discard otherwise valid records. Latencies are kept in memory
 for exact percentiles. Top errors sort by count, then message, limited to five.
-Exit codes: 0 clean input, 1 malformed records/durations, 2 I/O or encoding error.
+When either time bound is supplied, timestamp validation and inclusive UTC
+filtering run after record validation and before aggregation. Invalid timestamps
+are reported separately from malformed records. Both produce exit code 1.
+Invalid bounds, I/O and encoding errors produce exit code 2.
